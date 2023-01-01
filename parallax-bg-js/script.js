@@ -1,5 +1,5 @@
 import Layer from "./src/Layer.js";
-import { gameConfig } from "./src/Utils.js";
+import gameConfig from "./src/GameConfig.js";
 
 const canvas = document.getElementById("canvas");
 const context = canvas.getContext("2d");
