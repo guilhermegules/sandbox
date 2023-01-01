@@ -1,4 +1,4 @@
-import { gameConfig } from "./Utils.js";
+import gameConfig from "./GameConfig.js";
 
 export default class Layer {
   constructor(image, speedModifier, canvasContext) {
