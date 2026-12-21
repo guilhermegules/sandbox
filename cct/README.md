@@ -17,7 +17,7 @@ To check the whole course, run this from the repository root.
 
 ```bash
 set -eu
-cd khan-academy-computer-science
+cd cct
 for test in */*/test_*.py; do
   module=$(basename "$test")
   (cd "$(dirname "$test")" && python3 -B -m unittest -v && python3 -B "${module#test_}")
