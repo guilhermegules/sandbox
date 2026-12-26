@@ -1,0 +1,135 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f6f8f8;
+  color: #182d32;
+  font: 14px/1.5 "Inter Variable", sans-serif;
+  --primary: #123d3c;
+  --border: 1px solid #dfe7e6;
+  --muted: #586e73;
+}
+h1, h2, p { margin: 0 }
+h1 { font-size: 32px; letter-spacing: -.045em }
+h2 { font-size: 20px; letter-spacing: -.03em }
+button, input { font: inherit; color: inherit }
+button, .banner a, .demo a, .brand, .tile, .brand span, .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button, .banner a {
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  height: 42px;
+  padding: 0 17px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .15s;
+}
+button:hover { background: #205953 }
+button:disabled { opacity: .65; cursor: wait }
+a { text-decoration: none; color: #12645c; font-weight: 650 }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #3eb599; outline-offset: 2px }
+.icon { width: 34px; height: 34px; padding: 0; color: #52696e; background: white; border: var(--border) }
+.icon:hover { background: #edf6f3; color: var(--primary) }
+.wrap { width: min(1050px, 92%); margin: auto }
+.bar, .banner, .metric, .link { display: flex; align-items: center }
+.bar { justify-content: space-between; gap: 10px }
+header { background: white; border-bottom: var(--border); height: 76px }
+header .bar { height: 100% }
+.brand { font-size: 19px; font-weight: 740; letter-spacing: -.04em; gap: 11px }
+.brand span { width: 36px; height: 36px; border-radius: 11px; background: var(--primary); color: #abf3d8 }
+.brand svg { transform: rotate(-40deg) }
+.badge, .list h2 span { font-size: 12px; font-weight: 550; border-radius: 30px; background: #edf5f2; color: #336258; padding: 6px 12px }
+.badge::before { content: ""; width: 7px; height: 7px; background: #28a37c; border-radius: 50% }
+.overview { margin: 38px 0 22px }
+.refresh { margin-left: auto; height: 42px; width: 42px }
+.panel { background: white; border: var(--border); border-radius: 16px; box-shadow: 0 2px 4px #15393804 }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.metric { padding: 24px; gap: 16px; font-weight: 550; color: var(--muted); overflow-wrap: anywhere }
+.tile { width: 44px; height: 44px; border-radius: 13px; flex: none }
+.mint { background: #dcf7eb; color: #107b61 }
+.lavender { background: #ede9ff; color: #7153bc }
+.amber { background: #fff1d5; color: #a16a0e }
+output { display: block; margin-top: 5px; color: #182d32; font-size: 38px; line-height: 1.15; letter-spacing: -.05em; font-weight: 680 }
+.banner {
+  gap: 16px;
+  margin: 20px 0 28px;
+  padding: 24px 26px;
+  color: white;
+  background: linear-gradient(110deg, #103b3d, #186159);
+  border-radius: 16px;
+}
+.banner .tile { color: #aff4d9; background: #ffffff16 }
+.banner h2 { font-size: 17px }
+.banner p { color: #d0e8e3; margin-top: 4px; font-size: 13px }
+.banner a { margin-left: auto; flex: none; background: #adf2d7; color: #103b3d }
+.banner a:hover { background: #ccffe9; text-decoration: none }
+.list { overflow: hidden }
+.list .bar { padding: 20px 24px }
+.list h2 span { vertical-align: 2px; padding: 3px 8px; margin-left: 4px; background: #f0f4f4; color: var(--muted) }
+input { width: 100%; padding: 10px 12px; border: var(--border); border-radius: 9px; font-weight: 400 }
+.search { position: relative; width: 245px; color: var(--muted) }
+.search svg { position: absolute; top: 11px; left: 12px }
+.search input { padding: 8px 10px 8px 36px; font-size: 13px }
+table, thead, tbody { display: block }
+tr {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 13% 17% 42px;
+  padding: 17px 24px;
+  align-items: center;
+  border-top: var(--border);
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+thead tr { background: #f8fafa; padding-block: 11px; color: var(--muted); font-size: 12px }
+th, td { padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+th { font-weight: 570 }
+th:first-child, .link { text-align: left }
+td:last-child { text-align: right; overflow: visible }
+.link { gap: 13px }
+.link .tile { background: #eef5f4; color: #45716e; width: 38px; height: 38px; border-radius: 10px }
+.link div { min-width: 0 }
+.link div > * { display: block; overflow: hidden; text-overflow: ellipsis }
+.link a { width: fit-content; max-width: 100% }
+.link a:focus-visible { outline-offset: -2px }
+.link div span { color: var(--muted); font-size: 13px; font-weight: 400; margin-top: 3px }
+.empty, footer { text-align: center; padding: 22px 10px; color: var(--muted); font-size: 12px }
+dialog, .demo .panel { width: min(440px, 92%); padding: 28px; color: inherit }
+dialog::backdrop { background: #09292d66; backdrop-filter: blur(3px) }
+form, form label { display: grid; gap: 8px; font-weight: 550 }
+form { gap: 20px; margin-top: 24px }
+[role=alert] { color: #a02e25 }
+.demo { display: grid; place-items: center; min-height: 100dvh; text-align: center }
+.demo strong { display: block; margin: 18px 0 5px; font-size: 11px; color: var(--muted); letter-spacing: .12em }
+.demo h1 { font-size: 26px }
+.demo p { margin-top: 10px }
+.demo a { margin-top: 24px }
+
+@media (max-width: 850px) {
+  .metric { padding: 18px 12px; gap: 8px; font-size: 12px }
+  .metric .tile { width: 34px; height: 34px }
+}
+@media (max-width: 640px) {
+  header { height: 64px }
+  .brand { font-size: 16px; gap: 7px }
+  .brand span { width: 30px; height: 30px }
+  .badge { font-size: 10px; padding: 5px 8px; gap: 5px }
+  h1, output { font-size: 24px }
+  .overview { margin: 24px 0 16px }
+  .metrics { gap: 6px }
+  .metric { padding: 16px 6px; font-size: clamp(9px, 2.85vw, 13px); justify-content: center; text-align: center }
+  .metric .tile, .link .tile, .banner .tile { display: none }
+  .banner { flex-direction: column; align-items: start; padding: 18px; margin: 14px 0 18px; gap: 12px }
+  .banner a { margin: 0; height: 36px }
+  .list .bar { padding: 14px 10px }
+  .search { width: 165px }
+  tr { grid-template-columns: minmax(0,1fr) 40px 75px 34px; gap: 4px; padding-inline: 10px; font-size: 13px }
+  thead tr { font-size: 10px }
+  .link div span { font-size: 11px }
+}
