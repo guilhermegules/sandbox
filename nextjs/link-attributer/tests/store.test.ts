@@ -6,7 +6,7 @@ import { DatabaseSync } from "node:sqlite"
 import { test, type TestContext } from "node:test"
 import { openStore } from "../app/store.ts"
 
-const welcome = { slug: "welcome", destination: "/demo", clicks: 0, conversions: 0 }
+const welcome = { slug: "welcome", destination: "/demo", clicks: 0, conversions: 0, campaing: "" }
 const destination = "https://example.org/shop?a=b#details"
 
 function memory(t: TestContext) {
@@ -33,7 +33,7 @@ test("seeds a single plain welcome row", t => {
 test("normalized conflicts preserve the existing destination", t => {
   const db = memory(t)
 
-  const error = db.create(" Welcome ", destination)
+  const error = db.create(" Welcome ", destination, "")
 
   assert.equal(error, "That alias is taken. Choose another.")
   assert.deepEqual(db.links(), [welcome])
@@ -43,7 +43,7 @@ for (const alias of ["a/b", "a".repeat(49)]) {
   test(`rejects invalid alias ${alias}`, t => {
     const db = memory(t)
 
-    const error = db.create(alias, destination)
+    const error = db.create(alias, destination, "")
 
     assert.equal(error, "Use up to 48 letters, digits, underscores or hyphens.")
     assert.deepEqual(db.links(), [welcome])
@@ -54,7 +54,7 @@ for (const url of ["https://", "/relative", "javascript:void(0)", "https://user@
   test(`rejects invalid destination ${url}`, t => {
     const db = memory(t)
 
-    const error = db.create("shop", url)
+    const error = db.create("shop", url, "")
 
     assert.equal(error, "Enter an HTTP or HTTPS URL without login details.")
     assert.deepEqual(db.links(), [welcome])
@@ -64,7 +64,7 @@ for (const url of ["https://", "/relative", "javascript:void(0)", "https://user@
 test("blank aliases generate eight hex digits and store canonical URLs", t => {
   const db = memory(t)
 
-  const result = db.create("  ", " http://EXAMPLE.org ")
+  const result = db.create("  ", " http://EXAMPLE.org ", "")
 
   assert.equal(result, null)
   assert.match(db.links()[0].slug, /^[a-f0-9]{8}$/)
@@ -77,7 +77,7 @@ test("normalized maximum length aliases and visits survive reopening", t => {
   const db = openStore(path)
 
   try {
-    assert.equal(db.create(` ${slug} `, destination), null)
+    assert.equal(db.create(` ${slug} `, destination, "launch"), null)
     db.visit(slug.toLowerCase())
   } finally {
     db.close()
@@ -85,7 +85,7 @@ test("normalized maximum length aliases and visits survive reopening", t => {
   const reopened = openStore(path)
   try {
     assert.deepEqual(reopened.links(), [
-      { slug: slug.toLowerCase(), destination, clicks: 1, conversions: 0 },
+      { slug: slug.toLowerCase(), destination, clicks: 1, conversions: 0, campaing: "launch" },
       welcome,
     ])
   } finally {
@@ -95,7 +95,7 @@ test("normalized maximum length aliases and visits survive reopening", t => {
 
 test("external visits preserve the URL and withhold tokens", t => {
   const db = memory(t)
-  db.create("shop", destination)
+  db.create("shop", destination, "")
 
   const visits = [db.visit("shop"), db.visit("shop")]
 
@@ -129,7 +129,7 @@ test("even a known external visit id cannot convert", t => {
   const path = fixture(t)
   const db = openStore(path)
   try {
-    db.create("shop", destination)
+    db.create("shop", destination, "")
     db.visit("shop")
     const reader = new DatabaseSync(path)
     try {

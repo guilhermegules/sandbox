@@ -103,10 +103,10 @@ export default function Dashboard({ links }: { links: LinkRow[] }): React.JSX.El
           </div>
           <table aria-label="Links">
             <thead><tr>
-              <th>Short link &amp; destination</th><th>Clicks</th><th>Conversions</th><th aria-label="Copy" />
+              <th>Short link &amp; destination</th><th>Clicks</th><th>Conversions</th><th aria-label="Copy" /><th>Campaing</th>
             </tr></thead>
             <tbody>
-              {visible.map(({ slug, destination, clicks, conversions }) => (
+              {visible.map(({ slug, destination, clicks, conversions, campaing }) => (
                 <tr key={slug}>
                   <td className="link">
                     <span className="tile"><Link2 size={18} /></span>
@@ -122,6 +122,7 @@ export default function Dashboard({ links }: { links: LinkRow[] }): React.JSX.El
                       {copied === slug ? <Check size={17} color="#088662" /> : <Copy size={16} />}
                     </button>
                   </td>
+                  <td>{campaing}</td>
                 </tr>
               ))}
             </tbody>
@@ -139,6 +140,7 @@ export default function Dashboard({ links }: { links: LinkRow[] }): React.JSX.El
         <form onSubmit={submit}>
           <label>Destination URL<input required type="url" name="url" placeholder="https://example.com" /></label>
           <label>Custom alias (optional)<input name="slug" maxLength={48} placeholder="my-link" /></label>
+          <label>Campaing (optional)<input name="campaing" maxLength={48} placeholder="Campaing" /></label>
           {error && <p role="alert">{error}</p>}
           <button disabled={pending}>{pending ? "Creating…" : "Create link"}</button>
         </form>
